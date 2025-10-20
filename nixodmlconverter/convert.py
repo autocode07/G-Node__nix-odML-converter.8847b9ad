@@ -419,18 +419,8 @@ def convert(filename, mode='append'):
     else:
         raise ValueError('Unknown file format {}'.format(file_ext))
 
-    # odML files can not be appended but only be overwritten
-    if mode != 'overwrite' and output_format in ['.xml', '.odml']:
-        mode = 'overwrite'
-
     # Check output file
     outfilename = file_base + output_format
-    if os.path.exists(outfilename):
-        yesno = user_input("File {} already exists. "
-                           "{} (y/n)? ".format(outfilename, mode.title()))
-        if yesno.lower() not in ("y", "yes"):
-            print("Aborted")
-            return
 
     # Load, convert and save to new format
     print("Saving to {} file... ".format(output_format))
@@ -453,12 +443,6 @@ def convert(filename, mode='append'):
             odml_doc = ODMLReader().from_string(xml_string)
 
         nixwrite(odml_doc, outfilename, mode=mode)
-
-    elif output_format in ['.xml', '.odml']:
-        with nix.File.open(filename, nix.FileMode.ReadOnly) as nix_file:
-            odmlwrite(nix_file, outfilename)
-    else:
-        raise ValueError('Unknown file format {}'.format(output_format))
 
     print("\nDone")
 

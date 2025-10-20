@@ -254,12 +254,6 @@ def odml_to_nix_recurse(odmlseclist, nixparentsec):
         if repository is not None:
             nixsec.repository = repository
 
-        for odmlprop in odmlsec.properties:
-            odml_to_nix_property(odmlprop, nixsec)
-            msg = ("\rProcessed Sections: {}; processed Properties: {}".format(
-                INFO['sections read'], INFO['properties read']))
-            sys.stdout.write(msg)
-
         odml_to_nix_recurse(odmlsec.sections, nixsec)
 
 

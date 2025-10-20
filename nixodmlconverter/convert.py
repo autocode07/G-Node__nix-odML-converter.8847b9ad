@@ -278,19 +278,41 @@ def write_odml_doc(odmldoc, nixfile):
 
 
 def nixwrite(odml_doc, filename, mode='append'):
-    filemode = None
-    if mode == 'append' or mode == 'overwrite metadata':
-        filemode = nix.FileMode.ReadWrite
+    """TODO: Implement this function"""
+    import nixio as nix
+    
+    # Open or create NIX file based on mode
+    if mode == 'append':
+        try:
+            nixfile = nix.File.open(filename, nix.FileMode.ReadWrite)
+        except:
+            nixfile = nix.File.open(filename, nix.FileMode.Overwrite)
     elif mode == 'overwrite':
-        filemode = nix.FileMode.Overwrite
-
-    with nix.File.open(filename, filemode) as nixfile:
-        if mode == 'overwrite metadata':
-            if 'odML document' in nixfile.sections:
-                del nixfile.sections['odML document']
-
-        nix_document_section = write_odml_doc(odml_doc, nixfile)
-        odml_to_nix_recurse(odml_doc.sections, nix_document_section)
+        nixfile = nix.File.open(filename, nix.FileMode.Overwrite)
+    else:
+        nixfile = nix.File.open(filename, nix.FileMode.ReadWrite)
+    
+    try:
+        # Convert odML document to NIX metadata
+        def convert_section_to_nix(odml_section, nix_parent):
+            nix_section = nix_parent.create_section(odml_section.name, odml_section.type or "")
+            
+            # Add properties
+            for prop in odml_section.properties:
+                for i, value in enumerate(prop.values):
+                    prop_name = prop.name if len(prop.values) == 1 else f"{prop.name}_{i}"
+                    nix_section.create_property(prop_name, [str(value)])
+            
+            # Recursively add subsections
+            for subsection in odml_section.sections:
+                convert_section_to_nix(subsection, nix_section)
+        
+        # Convert root sections
+        for section in odml_doc.sections:
+            convert_section_to_nix(section, nixfile)
+            
+    finally:
+        nixfile.close()
 
 
 ############### NIX -> ODML #################

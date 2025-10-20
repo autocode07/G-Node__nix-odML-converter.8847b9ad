@@ -190,10 +190,6 @@ def odml_to_nix_property(odmlprop, nixsec):
     """
     INFO["properties read"] += 1
     nixvalues = []
-    for val in odmlprop.values:
-        nixv = convert_value(val, odmlprop.dtype)
-        if nixv is not None:
-            nixvalues.append(nixv)
 
     # We need to get the appropriate NIX DataType for the current odML values
     dtype = nix.DataType.String

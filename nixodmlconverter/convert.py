@@ -202,20 +202,6 @@ def odml_to_nix_property(odmlprop, nixsec):
 
     nixprop = nixsec.create_property(odmlprop.name, dtype, oid=odmlprop.id)
 
-    # Hotfix until nix.Property.values support unicode content
-    try:
-        nixprop.values = nixvalues
-    except UnicodeError:
-        enc_vals = []
-        for val in nixvalues:
-            enc_vals.append(val.encode('utf-8').decode('ascii', 'ignore'))
-
-        print("\n[WARNING] The Property.values currently do not support unicode. "
-              "Values will be adjusted: \n{}\n{}\n".format(nixvalues, enc_vals))
-
-        nixprop.values = enc_vals
-        INFO["mod_prop_values"] += 1
-
     nixprop.unit = odmlprop.unit
 
     nixprop.definition = odmlprop.definition

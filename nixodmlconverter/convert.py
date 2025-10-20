@@ -264,17 +264,8 @@ def odml_to_nix_recurse(odmlseclist, nixparentsec):
 
 
 def write_odml_doc(odmldoc, nixfile):
-    nixsec = nixfile.create_section('odML document', 'odML document', oid=odmldoc.id)
-    INFO["sections written"] += 1
-    if odmldoc.author:
-        nixsec.create_property('odML author', [odmldoc.author])
-    if odmldoc.date:
-        nixsec.create_property('odML date', [odmldoc.date.isoformat()])
-    if odmldoc.version:
-        nixsec.create_property('odML version', [odmldoc.version])
-    if odmldoc.repository:
-        nixsec.create_property('odML repository', [odmldoc.repository])
-    return nixsec
+    """TODO: Implement this function"""
+    pass
 
 
 def nixwrite(odml_doc, filename, mode='append'):

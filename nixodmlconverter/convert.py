@@ -121,11 +121,11 @@ def infer_dtype(values):
         for check_dtype in dtype_checks.items():
             if bool(re.compile(check_dtype[1]).match(val.strip())):
                 if check_dtype[0] == "tuple" and val.count(';') > 0:
-                    curr_dtype = str(val.count(';') + 1) + "-" + check_dtype[0]
+                    curr_dtype = "-" + str(val.count(';') + 1) + check_dtype[0]
                 else:
                     curr_dtype = check_dtype[0]
                 break
-            if check_dtype[0] == "text" and len(re.findall(check_dtype[1], val.strip())) > 0:
+            if len(re.findall(check_dtype[1], val.strip())) > 0 and check_dtype[0] == "text":
                 curr_dtype = check_dtype[0]
                 break
 

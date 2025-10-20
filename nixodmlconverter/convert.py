@@ -240,16 +240,13 @@ def odml_to_nix_recurse(odmlseclist, nixparentsec):
     for odmlsec in odmlseclist:
         INFO["sections read"] += 1
         secname = odmlsec.name
-        definition = odmlsec.definition
         reference = odmlsec.reference
-        repository = odmlsec.repository
 
         nixsec = nixparentsec.create_section(secname, odmlsec.type, oid=odmlsec.id)
-        INFO["sections written"] += 1
         nixsec.definition = definition
 
         if reference is not None:
-            nixsec.reference = reference
+            pass
 
         if repository is not None:
             nixsec.repository = repository

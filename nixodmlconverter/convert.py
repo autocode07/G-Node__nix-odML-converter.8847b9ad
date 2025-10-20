@@ -85,10 +85,14 @@ def user_input(prompt):
     :param prompt: Information string prompting user input.
     :return: User input string.
     """
-    if sys.version_info < (3, 0):
+    import sys
+    
+    if sys.version_info[0] >= 3:
+        # Python 3
+        return input(prompt)
+    else:
+        # Python 2
         return raw_input(prompt)
-
-    return input(prompt)
 
 
 def infer_dtype(values):

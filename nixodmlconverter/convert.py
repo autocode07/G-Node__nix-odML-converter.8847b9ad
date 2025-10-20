@@ -414,53 +414,30 @@ def convert(filename, mode='append'):
     file_base, file_ext = os.path.splitext(filename)
     if file_ext in ['.xml', '.odml']:
         output_format = '.nix'
+        output_filename = file_base + output_format
+        
+        # Load and convert odML file
+        try:
+            odml_doc = ODMLReader().from_file(filename)
+        except InvalidVersionException:
+            # Convert to latest odML format first
+            VersionConverter(filename).write_to_file(filename)
+            odml_doc = ODMLReader().from_file(filename)
+        
+        # Write to NIX file
+        nixwrite(odml_doc, output_filename, mode)
+        
     elif file_ext in ['.nix']:
         output_format = '.xml'
+        output_filename = file_base + output_format
+        
+        # Load NIX file and export odML content
+        nix_file = nix.File.open(filename, nix.FileMode.ReadOnly)
+        odmlwrite(nix_file, output_filename)
+        nix_file.close()
+        
     else:
         raise ValueError('Unknown file format {}'.format(file_ext))
-
-    # odML files can not be appended but only be overwritten
-    if mode != 'overwrite' and output_format in ['.xml', '.odml']:
-        mode = 'overwrite'
-
-    # Check output file
-    outfilename = file_base + output_format
-    if os.path.exists(outfilename):
-        yesno = user_input("File {} already exists. "
-                           "{} (y/n)? ".format(outfilename, mode.title()))
-        if yesno.lower() not in ("y", "yes"):
-            print("Aborted")
-            return
-
-    # Load, convert and save to new format
-    print("Saving to {} file... ".format(output_format))
-    if output_format in ['.nix']:
-        try:
-            odml_doc = odml.load(filename)
-        except InvalidVersionException:
-
-            yesno = user_input("odML file format version is outdated. "
-                               "Automatically convert {} to the latest version "
-                               "(y/n)? ".format(outfilename))
-
-            if yesno.lower() not in ("y", "yes"):
-                print("  Use the odml.tools.VersionConverter to convert "
-                      "to the latest odML file version.")
-                print("  Aborted")
-                return
-
-            xml_string = VersionConverter(filename).convert()
-            odml_doc = ODMLReader().from_string(xml_string)
-
-        nixwrite(odml_doc, outfilename, mode=mode)
-
-    elif output_format in ['.xml', '.odml']:
-        with nix.File.open(filename, nix.FileMode.ReadOnly) as nix_file:
-            odmlwrite(nix_file, outfilename)
-    else:
-        raise ValueError('Unknown file format {}'.format(output_format))
-
-    print("\nDone")
 
 
 def main(args=None):

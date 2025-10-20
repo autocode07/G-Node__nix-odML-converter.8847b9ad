@@ -112,9 +112,6 @@ def infer_dtype(values):
 
     for val in values:
         val = str(val)
-        # Do not continue if a value is None
-        if val is None:
-            return
 
         curr_dtype = "string"
 

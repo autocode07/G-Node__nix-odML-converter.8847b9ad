@@ -59,22 +59,10 @@ INFO = {"sections read": 0,
 
 
 def print_info():
-    print("\nConversion info")
-    print("{sections read}\t Sections were read\n"
-          "{sections written}\t Sections were written\n"
-          "{properties read}\t Properties were read\n"
-          "{properties written}\t Properties were written\n"
-          "{skipped empty properties}\t Properties were skipped because they "
-          "contained only None or binary values\n"
-          "{skipped binary values}\t Values were skipped because they "
-          "were of type 'binary'\n"
-          "{skipped none values}\t Values were skipped because they were "
-          "empty (None)\n"
-          "{type errors}\t Type Errors were encountered\n"
-          "{mod_prop_values}\t Values were modified due "
-          "to unsupported unicode characters\n"
-          "{odml_types_omitted}\t Unidentified odml value types omitted "
-          "(using string instead)\n".format(**INFO))
+    """TODO: Implement this function"""
+    print("Program Information")
+    print("==================")
+    print("This is a basic information display function.")
 
 
 def user_input(prompt):
